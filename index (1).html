@@ -1,0 +1,1235 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DA15: Xây Dựng Kế Hoạch Thích Ứng Với Thay Đổi Công Nghệ Và Thị Trường Lao Động | HYUTE</title>
+    <style>
+        :root {
+            --primary: #0f2942;
+            --primary-light: #1e4b7a;
+            --accent: #e65100;
+            --accent-hover: #ff6d00;
+            --bg-light: #f4f7fa;
+            --bg-white: #ffffff;
+            --text-dark: #1e293b;
+            --text-muted: #64748b;
+            --border: #e2e8f0;
+            --shadow: 0 10px 25px -5px rgba(15, 41, 66, 0.08), 0 8px 10px -6px rgba(15, 41, 66, 0.04);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, Roboto, Helvetica, Arial, sans-serif;
+            color: var(--text-dark);
+            background-color: var(--bg-light);
+            line-height: 1.7;
+        }
+
+        /* Header & Navigation */
+        header {
+            background: rgba(15, 41, 66, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 3px solid var(--accent);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0.9rem 1.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            color: #fff;
+            text-decoration: none;
+        }
+
+        .brand-text h1 {
+            font-size: 1.05rem;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+            text-transform: uppercase;
+        }
+
+        .brand-text span {
+            font-size: 0.8rem;
+            color: #cbd5e1;
+            display: block;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 1.25rem;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: #e2e8f0;
+            text-decoration: none;
+            font-size: 0.92rem;
+            font-weight: 500;
+            padding: 0.4rem 0.6rem;
+            border-radius: 6px;
+            transition: all 0.25s ease;
+        }
+
+        nav a:hover, nav a.active {
+            background: var(--accent);
+            color: #fff;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #0b1f33 0%, #163b61 60%, #1e4b7a 100%);
+            color: #fff;
+            padding: 5rem 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1.15fr 0.85fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(230, 81, 0, 0.2);
+            border: 1px solid var(--accent);
+            color: #ffb74d;
+            padding: 0.35rem 0.9rem;
+            border-radius: 999px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 1.2rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero h2 {
+            font-size: 2.35rem;
+            line-height: 1.28;
+            margin-bottom: 1.2rem;
+            font-weight: 800;
+        }
+
+        .hero h2 span {
+            color: #ff9800;
+        }
+
+        .hero p {
+            font-size: 1.06rem;
+            color: #cbd5e1;
+            margin-bottom: 2rem;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1rem;
+            margin-bottom: 2rem;
+            background: rgba(255, 255, 255, 0.06);
+            padding: 1.2rem;
+            border-radius: 12px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-item strong {
+            display: block;
+            font-size: 1.45rem;
+            color: #ff9800;
+        }
+
+        .stat-item span {
+            font-size: 0.85rem;
+            color: #cbd5e1;
+        }
+
+        .btn-group {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.85rem 1.6rem;
+            border-radius: 8px;
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.25s ease;
+            cursor: pointer;
+            border: none;
+            font-size: 0.95rem;
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: #fff;
+            box-shadow: 0 4px 14px rgba(230, 81, 0, 0.4);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-hover);
+            transform: translateY(-2px);
+        }
+
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 1.5px solid rgba(255, 255, 255, 0.4);
+        }
+
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: #fff;
+        }
+
+        .hero-visual {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        /* Common Section Styling */
+        section {
+            padding: 5rem 1.5rem;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 820px;
+            margin: 0 auto 3.5rem;
+        }
+
+        .section-tag {
+            color: var(--accent);
+            font-weight: 700;
+            font-size: 0.88rem;
+            text-transform: uppercase;
+            letter-spacing: 1.2px;
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.05rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .section-header p {
+            color: var(--text-muted);
+            font-size: 1.05rem;
+        }
+
+        /* Section 1: Trends & AI */
+        .bg-white {
+            background: var(--bg-white);
+        }
+
+        .trend-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .card {
+            background: var(--bg-white);
+            border-radius: 14px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 30px -10px rgba(15, 41, 66, 0.14);
+        }
+
+        .card-img-top {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            display: block;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .card-body {
+            padding: 1.8rem;
+        }
+
+        .card h3 {
+            font-size: 1.25rem;
+            color: var(--primary);
+            margin-bottom: 0.85rem;
+        }
+
+        .card p {
+            color: #475569;
+            margin-bottom: 1rem;
+            font-size: 0.96rem;
+        }
+
+        .card ul {
+            padding-left: 1.2rem;
+            color: #334155;
+            font-size: 0.94rem;
+        }
+
+        .card li {
+            margin-bottom: 0.45rem;
+        }
+
+        /* Photo Gallery Strip */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+
+        .gallery-item {
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            background: #fff;
+            border: 1px solid var(--border);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+            display: block;
+        }
+
+        .gallery-caption {
+            padding: 0.9rem 1.1rem;
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .illustration-banner {
+            background: linear-gradient(to right, #f8fafc, #eef2f6);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 2rem;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        /* Section 2: SWOT & Core Competencies */
+        .swot-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1.5rem;
+            margin-bottom: 3.5rem;
+        }
+
+        .swot-box {
+            border-radius: 14px;
+            padding: 1.8rem;
+            background: #fff;
+            border-left: 6px solid var(--primary);
+            box-shadow: var(--shadow);
+        }
+
+        .swot-box.strength { border-left-color: #16a34a; }
+        .swot-box.weakness { border-left-color: #dc2626; }
+        .swot-box.opportunity { border-left-color: #0284c7; }
+        .swot-box.threat { border-left-color: #d97706; }
+
+        .swot-box h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+
+        .swot-box ul {
+            padding-left: 1.25rem;
+            color: #334155;
+        }
+
+        .swot-box li {
+            margin-bottom: 0.5rem;
+        }
+
+        .skills-matrix {
+            background: var(--primary);
+            color: #fff;
+            border-radius: 16px;
+            padding: 2.5rem;
+        }
+
+        .skills-matrix h3 {
+            font-size: 1.5rem;
+            margin-bottom: 1.5rem;
+            text-align: center;
+            color: #ffb74d;
+        }
+
+        .skill-bars {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .skill-item {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 1.25rem;
+            border-radius: 10px;
+        }
+
+        .skill-item h4 {
+            font-size: 1.05rem;
+            margin-bottom: 0.5rem;
+            color: #fff;
+        }
+
+        .skill-item p {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        /* Section 3: Interactive Lifelong Learning Roadmap */
+        .progress-wrapper {
+            background: #fff;
+            padding: 1.5rem 2rem;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            margin-bottom: 2rem;
+            box-shadow: var(--shadow);
+        }
+
+        .progress-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 0.75rem;
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .progress-bar-bg {
+            width: 100%;
+            height: 14px;
+            background: #e2e8f0;
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-bar-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, var(--primary-light), var(--accent));
+            border-radius: 999px;
+            transition: width 0.4s ease;
+        }
+
+        .accordion-item {
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 14px;
+            margin-bottom: 1.2rem;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+
+        .accordion-header {
+            width: 100%;
+            background: #fff;
+            border: none;
+            padding: 1.4rem 1.8rem;
+            text-align: left;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            cursor: pointer;
+            font-size: 1.15rem;
+            font-weight: 700;
+            color: var(--primary);
+            transition: background 0.2s ease;
+        }
+
+        .accordion-header:hover {
+            background: #f8fafc;
+        }
+
+        .accordion-header .stage-badge {
+            background: var(--primary);
+            color: #fff;
+            padding: 0.25rem 0.75rem;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            margin-right: 0.8rem;
+        }
+
+        .accordion-icon {
+            font-size: 1.4rem;
+            color: var(--accent);
+            transition: transform 0.3s ease;
+        }
+
+        .accordion-item.open .accordion-icon {
+            transform: rotate(180deg);
+        }
+
+        .accordion-body {
+            display: none;
+            padding: 0 1.8rem 1.8rem;
+            border-top: 1px solid var(--border);
+            background: #fafcff;
+        }
+
+        .accordion-item.open .accordion-body {
+            display: block;
+        }
+
+        .checklist {
+            list-style: none;
+            margin-top: 1.2rem;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.75rem;
+            padding: 0.7rem 0.9rem;
+            background: #fff;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            margin-bottom: 0.65rem;
+            cursor: pointer;
+            transition: border-color 0.2s;
+        }
+
+        .checklist li:hover {
+            border-color: var(--primary-light);
+        }
+
+        .checklist input[type="checkbox"] {
+            width: 19px;
+            height: 19px;
+            margin-top: 3px;
+            accent-color: var(--accent);
+            cursor: pointer;
+        }
+
+        .checklist li.checked span {
+            text-decoration: line-through;
+            color: var(--text-muted);
+        }
+
+        /* Section 4: Team Members */
+        .search-box {
+            max-width: 450px;
+            margin: 0 auto 2.5rem;
+            position: relative;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 0.85rem 1.2rem;
+            border-radius: 999px;
+            border: 1.5px solid #cbd5e1;
+            font-size: 0.98rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-box input:focus {
+            border-color: var(--primary);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(330px, 1fr));
+            gap: 1.8rem;
+        }
+
+        .member-card {
+            background: #fff;
+            border-radius: 14px;
+            padding: 1.8rem;
+            border: 1px solid var(--border);
+            box-shadow: var(--shadow);
+            position: relative;
+            transition: transform 0.25s ease;
+        }
+
+        .member-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .member-top {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1.2rem;
+        }
+
+        .avatar-img {
+            width: 68px;
+            height: 68px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--primary-light);
+            box-shadow: 0 4px 10px rgba(15, 41, 66, 0.15);
+            flex-shrink: 0;
+            background-color: #e2e8f0;
+        }
+
+        .member-card.leader .avatar-img {
+            border-color: var(--accent);
+        }
+
+        .member-info h3 {
+            font-size: 1.15rem;
+            color: var(--primary);
+        }
+
+        .member-id {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .role-badge {
+            display: inline-block;
+            padding: 0.25rem 0.7rem;
+            border-radius: 6px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 0.85rem;
+            background: #e0f2fe;
+            color: #0369a1;
+        }
+
+        .member-card.leader .role-badge {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .member-task {
+            font-size: 0.95rem;
+            color: #334155;
+        }
+
+        /* Footer */
+        footer {
+            background: #0b1f33;
+            color: #cbd5e1;
+            padding: 3.5rem 1.5rem 2rem;
+            border-top: 4px solid var(--accent);
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 2rem;
+            padding-bottom: 2rem;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .footer-grid h4 {
+            color: #fff;
+            margin-bottom: 1rem;
+            font-size: 1.1rem;
+        }
+
+        .footer-bottom {
+            max-width: 1200px;
+            margin: 1.5rem auto 0;
+            text-align: center;
+            font-size: 0.88rem;
+            color: #94a3b8;
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid, .illustration-banner, .swot-grid, .gallery-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h2 {
+                font-size: 1.95rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <header>
+        <div class="nav-container">
+            <a href="#" class="brand">
+                <svg width="46" height="46" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <circle cx="32" cy="32" r="30" fill="#e65100" fill-opacity="0.18" stroke="#ff9800" stroke-width="2.5"/>
+                    <path d="M32 14L35 19L41 18L42 24L47 27L45 32L47 37L42 40L41 46L35 45L32 50L29 45L23 46L22 40L17 37L19 32L17 27L22 24L23 18L29 19L32 14Z" stroke="#ffffff" stroke-width="2.5" stroke-linejoin="round"/>
+                    <circle cx="32" cy="32" r="7" fill="#ff9800"/>
+                </svg>
+                <div class="brand-text">
+                    <h1>TRƯỜNG ĐẠI HỌC CÔNG NGHỆ KỸ THUẬT HƯNG YÊN (HYUTE)</h1>
+                    <span>Ngành Công nghệ Chế tạo máy • Nhóm 4 – Đề tài DA15</span>
+                </div>
+            </a>
+            <nav>
+                <ul>
+                    <li><a href="#tong-quan">Tổng quan</a></li>
+                    <li><a href="#xu-huong">1. Thay đổi ngành</a></li>
+                    <li><a href="#swot-nang-luc">2. Cơ hội & Năng lực</a></li>
+                    <li><a href="#ke-hoach">3. Học tập suốt đời</a></li>
+                    <li><a href="#thanh-vien">4. Nhóm thực hiện</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="tong-quan">
+        <div class="hero-grid">
+            <div>
+                <span class="badge">DỰ ÁN DA15 • TƯ DUY VÀ KỸ NĂNG HỢP TÁC CHUYÊN NGHIỆP</span>
+                <h2>Xây Dựng Kế Hoạch Thích Ứng Với <span>Thay Đổi Công Nghệ Và Thị Trường Lao Động</span></h2>
+                <p>Áp dụng chuyên sâu cho sinh viên <strong>Ngành Công nghệ Chế tạo máy – Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE)</strong>, đón đầu kỷ nguyên gia công chính xác CNC, tự động hóa sản xuất và Trí tuệ nhân tạo (AI).</p>
+                
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <strong>DA15</strong>
+                        <span>Mã dự án trọng tâm</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>4 Giai đoạn</strong>
+                        <span>Lộ trình học tập suốt đời</span>
+                    </div>
+                    <div class="stat-item">
+                        <strong>6 Thành viên</strong>
+                        <span>Nhóm 4 – Chế tạo máy HYUTE</span>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <a href="#ke-hoach" class="btn btn-primary">Khám phá Kế hoạch Học tập</a>
+                    <a href="#thanh-vien" class="btn btn-outline">Danh sách Nhóm 4</a>
+                </div>
+            </div>
+
+            <!-- 2D Vector CNC & Manufacturing Engineering Illustration -->
+            <div class="hero-visual">
+                <svg viewBox="0 0 460 360" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                    <rect width="460" height="360" rx="14" fill="#0f2942"/>
+                    <g stroke="#1e4b7a" stroke-width="1">
+                        <line x1="0" y1="60" x2="460" y2="60"/>
+                        <line x1="0" y1="120" x2="460" y2="120"/>
+                        <line x1="0" y1="180" x2="460" y2="180"/>
+                        <line x1="0" y1="240" x2="460" y2="240"/>
+                        <line x1="0" y1="300" x2="460" y2="300"/>
+                        <line x1="90" y1="0" x2="90" y2="360"/>
+                        <line x1="180" y1="0" x2="180" y2="360"/>
+                        <line x1="270" y1="0" x2="270" y2="360"/>
+                        <line x1="360" y1="0" x2="360" y2="360"/>
+                    </g>
+                    <g transform="translate(150, 180)">
+                        <circle cx="0" cy="0" r="68" fill="#163b61" stroke="#38bdf8" stroke-width="4" stroke-dasharray="18 10"/>
+                        <circle cx="0" cy="0" r="46" fill="#0f2942" stroke="#38bdf8" stroke-width="3"/>
+                        <circle cx="0" cy="0" r="18" fill="#ff9800"/>
+                    </g>
+                    <g transform="translate(260, 75)">
+                        <rect x="35" y="0" width="50" height="36" rx="4" fill="#38bdf8"/>
+                        <rect x="47" y="36" width="26" height="28" fill="#cbd5e1"/>
+                        <polygon points="52,64 68,64 64,96 56,96" fill="#ff9800"/>
+                        <rect x="15" y="98" width="90" height="24" rx="3" fill="#1e4b7a" stroke="#38bdf8" stroke-width="2"/>
+                        <line x1="10" y1="96" x2="110" y2="96" stroke="#ff9800" stroke-width="2" stroke-dasharray="4 4"/>
+                    </g>
+                    <path d="M275 285 L275 245 L335 210 L385 230" fill="none" stroke="#e2e8f0" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+                    <circle cx="275" cy="245" r="9" fill="#ff9800"/>
+                    <circle cx="335" cy="210" r="9" fill="#38bdf8"/>
+                    <rect x="245" y="285" width="60" height="14" rx="4" fill="#38bdf8"/>
+                    <rect x="24" y="26" width="160" height="34" rx="6" fill="#1e4b7a" stroke="#38bdf8"/>
+                    <text x="38" y="48" fill="#ffffff" font-family="sans-serif" font-size="12.5" font-weight="bold">CNC • CAD / CAM / CAE</text>
+                    <rect x="285" y="26" width="145" height="34" rx="6" fill="#7c2d12" stroke="#ff9800"/>
+                    <text x="298" y="48" fill="#ffedd5" font-family="sans-serif" font-size="12" font-weight="bold">NHÀ MÁY THÔNG MINH</text>
+                    <text x="24" y="338" fill="#94a3b8" font-family="monospace" font-size="11.5">HYUTE • CÔNG NGHỆ CHẾ TẠO MÁY • DỰ ÁN DA15</text>
+                </svg>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 1: Industry Changes -->
+    <section id="xu-huong" class="bg-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Yêu cầu 1 • Phân tích sự thay đổi của ngành đào tạo</span>
+                <h2>Tác Động Của Công Nghệ, AI Và Nhu Cầu Thị Trường Lao Động</h2>
+                <p>Tại vùng công nghiệp trọng điểm Hưng Yên và khu vực phía Bắc, ngành Công nghệ Chế tạo máy đang chuyển mình mạnh mẽ từ gia công cơ truyền thống sang sản xuất chính xác, tích hợp tự động hóa và trí tuệ nhân tạo.</p>
+            </div>
+
+            <div class="trend-grid">
+                <div class="card">
+                    <img class="card-img-top" src="https://images.unsplash.com/photo-1537462715879-360eeb61a0ad?auto=format&fit=crop&w=900&q=80" alt="Thiết kế cơ khí và lập trình gia công CNC">
+                    <div class="card-body">
+                        <h3>1. AI Trong Thiết Kế Kết Cấu & Lập Trình CAM</h3>
+                        <p>Trí tuệ nhân tạo đang thay đổi trực tiếp quy trình thiết kế chi tiết máy, đồ gá và khuôn mẫu:</p>
+                        <ul>
+                            <li><strong>Thiết kế tạo sinh (Generative Design):</strong> AI tự động tính toán và đề xuất kết cấu chi tiết máy tối ưu khối lượng nhưng vẫn đảm bảo độ cứng vững và bền mỏi.</li>
+                            <li><strong>Tối ưu hóa đường chạy dao CNC:</strong> Thuật toán AI tự động điều chỉnh chế độ cắt (tốc độ trục chính, lượng chạy dao) giúp giảm thời gian gia công và tăng tuổi thọ dao cắt.</li>
+                            <li><strong>Mô phỏng số (CAE / Bản sao số):</strong> Kiểm tra biến dạng nhiệt, ứng suất và va chạm trước khi gia công thực tế trên máy CNC nhiều trục.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="card-img-top" src="https://images.unsplash.com/photo-1565043666747-69f6646db940?auto=format&fit=crop&w=900&q=80" alt="Cánh tay robot tự động hóa trong dây chuyền sản xuất">
+                    <div class="card-body">
+                        <h3>2. Dây Chuyền Sản Xuất Linh Hoạt & In 3D</h3>
+                        <p>Công nghệ chế tạo hiện đại kết hợp chặt chẽ giữa gia công cắt gọt chính xác và công nghệ bồi đắp:</p>
+                        <ul>
+                            <li><strong>Hệ thống sản xuất linh hoạt:</strong> Tích hợp trung tâm gia công CNC với robot cấp phôi tự động và xe tự hành vận chuyển vật tư trong xưởng.</li>
+                            <li><strong>Công nghệ in 3D kim loại:</strong> Chế tạo nhanh các chi tiết kết cấu phức tạp, kênh làm mát khuôn mẫu mà phương pháp truyền thống khó thực hiện.</li>
+                            <li><strong>Kiểm tra chất lượng tự động:</strong> Sử dụng máy đo tọa độ 3 chiều và camera thị giác máy tính kiểm tra dung sai cấp micromet.</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <img class="card-img-top" src="https://images.unsplash.com/photo-1581091226825-a6a2a5aee158?auto=format&fit=crop&w=900&q=80" alt="Kỹ sư vận hành dây chuyền công nghệ cao">
+                    <div class="card-body">
+                        <h3>3. Nhu Cầu Tuyển Dụng Ngành Chế Tạo Máy</h3>
+                        <p>Các doanh nghiệp đầu tư nước ngoài tại Hưng Yên (KCN Phố Nối A, Thăng Long II, Yên Mỹ, Minh Đức...) đặt ra tiêu chuẩn mới:</p>
+                        <ul>
+                            <li><strong>Thu hẹp vị trí đứng máy thủ công:</strong> Các công việc tiện, phay, mài cơ truyền thống đang được thay thế bởi hệ thống CNC tự động.</li>
+                            <li><strong>Khát nhân lực kỹ sư công nghệ & khuôn mẫu:</strong> Cần kỹ sư thiết kế quy trình công nghệ, lập trình CAM, thiết kế khuôn ép nhựa và khuôn dập.</li>
+                            <li><strong>Tư duy quản trị sản xuất tinh gọn:</strong> Yêu cầu kỹ sư biết tối ưu hóa thời gian chu kỳ gia công và giảm tỷ lệ phế phẩm.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Real Engineering Photo Strip -->
+            <div class="gallery-grid">
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1504917595217-d4dc5ebe6122?auto=format&fit=crop&w=800&q=80" alt="Gia công cơ khí chính xác">
+                    <div class="gallery-caption">Gia công cơ khí chính xác trên máy CNC</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1581092160562-40aa08e78837?auto=format&fit=crop&w=800&q=80" alt="Thực hành thiết kế và đo lường kỹ thuật">
+                    <div class="gallery-caption">Thực hành kỹ thuật & kiểm tra thông số chi tiết</div>
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=800&q=80" alt="Điều khiển tự động và cảm biến công nghiệp">
+                    <div class="gallery-caption">Tích hợp điều khiển tự động & cảm biến thông minh</div>
+                </div>
+            </div>
+
+            <!-- Visual Chart Banner -->
+            <div class="illustration-banner">
+                <div>
+                    <h3 style="color: var(--primary); font-size: 1.4rem; margin-bottom: 0.8rem;">Chuyển Dịch Nhu Cầu Kỹ Năng Kỹ Sư Công Nghệ Chế Tạo Máy</h3>
+                    <p style="color: #475569; margin-bottom: 1rem;">So sánh mức độ ưu tiên tuyển dụng của các doanh nghiệp cơ khí chính xác giữa giai đoạn truyền thống và giai đoạn sản xuất thông minh:</p>
+                    <ul style="padding-left: 1.2rem; color: #334155;">
+                        <li><strong>Thiết kế 3D & Lập trình CAM/CNC:</strong> Tăng từ 45% lên 92%.</li>
+                        <li><strong>Tự động hóa sản xuất & Ứng dụng AI:</strong> Tăng từ 25% lên 84%.</li>
+                        <li><strong>Đo lường chính xác & Quản lý chất lượng:</strong> Tăng từ 40% lên 86%.</li>
+                        <li><strong>Gia công cắt gọt trên máy cơ thủ công:</strong> Giảm từ 82% xuống 30%.</li>
+                    </ul>
+                </div>
+                <div>
+                    <svg viewBox="0 0 440 240" width="100%" height="auto" xmlns="http://www.w3.org/2000/svg">
+                        <rect width="440" height="240" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+                        <text x="20" y="30" font-family="sans-serif" font-size="13" font-weight="bold" fill="#0f2942">Mức độ ưu tiên của nhà tuyển dụng (%)</text>
+                        <rect x="260" y="18" width="12" height="12" fill="#94a3b8" rx="2"/>
+                        <text x="277" y="28" font-family="sans-serif" font-size="11" fill="#475569">Trước đây</text>
+                        <rect x="340" y="18" width="12" height="12" fill="#e65100" rx="2"/>
+                        <text x="357" y="28" font-family="sans-serif" font-size="11" fill="#475569">Hiện tại</text>
+
+                        <!-- Row 1 -->
+                        <text x="20" y="68" font-family="sans-serif" font-size="12" fill="#1e293b">CAD / CAM / CNC</text>
+                        <rect x="155" y="55" width="100" height="10" fill="#94a3b8" rx="3"/>
+                        <rect x="155" y="68" width="215" height="10" fill="#e65100" rx="3"/>
+                        <text x="377" y="76" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e65100">92%</text>
+
+                        <!-- Row 2 -->
+                        <text x="20" y="113" font-family="sans-serif" font-size="12" fill="#1e293b">Tự động hóa &amp; AI</text>
+                        <rect x="155" y="100" width="60" height="10" fill="#94a3b8" rx="3"/>
+                        <rect x="155" y="113" width="196" height="10" fill="#e65100" rx="3"/>
+                        <text x="357" y="121" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e65100">84%</text>
+
+                        <!-- Row 3 -->
+                        <text x="20" y="158" font-family="sans-serif" font-size="12" fill="#1e293b">Đo lường &amp; Chất lượng</text>
+                        <rect x="155" y="145" width="95" height="10" fill="#94a3b8" rx="3"/>
+                        <rect x="155" y="158" width="201" height="10" fill="#e65100" rx="3"/>
+                        <text x="362" y="166" font-family="sans-serif" font-size="11" font-weight="bold" fill="#e65100">86%</text>
+
+                        <!-- Row 4 -->
+                        <text x="20" y="203" font-family="sans-serif" font-size="12" fill="#1e293b">Gia công cơ thủ công</text>
+                        <rect x="155" y="190" width="190" height="10" fill="#94a3b8" rx="3"/>
+                        <rect x="155" y="203" width="70" height="10" fill="#0284c7" rx="3"/>
+                        <text x="232" y="211" font-family="sans-serif" font-size="11" font-weight="bold" fill="#0284c7">30%</text>
+                    </svg>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 2: SWOT & Core Competencies -->
+    <section id="swot-nang-luc">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Yêu cầu 2 • Cơ hội, thách thức và năng lực cần có</span>
+                <h2>Phân Tích SWOT & Bộ Năng Lực Kỹ Sư Công Nghệ Chế Tạo Máy</h2>
+                <p>Xác định rõ cơ hội, thách thức của sinh viên Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE) và những năng lực cốt lõi người lao động bắt buộc phải trang bị.</p>
+            </div>
+
+            <div class="swot-grid">
+                <div class="swot-box strength">
+                    <h3><span style="color:#16a34a;">1.</span> Điểm Mạnh (Nội lực sinh viên HYUTE)</h3>
+                    <ul>
+                        <li><strong>Thực hành xưởng bài bản:</strong> Sinh viên HYUTE được rèn luyện trực tiếp kỹ năng nguội, tiện, phay, hàn, lập trình và vận hành máy CNC ngay trong quá trình học.</li>
+                        <li><strong>Nền tảng thiết kế quy trình công nghệ vững:</strong> Hiểu rõ dung sai lắp ghép, chế độ cắt, vật liệu cơ khí và thiết kế đồ gá chuyên dùng.</li>
+                        <li><strong>Tác phong công nghiệp tốt:</strong> Khả năng thích nghi nhanh với kỷ luật an toàn lao động và môi trường nhà xưởng.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box weakness">
+                    <h3><span style="color:#dc2626;">2.</span> Điểm Yếu (Hạn chế cần khắc phục)</h3>
+                    <ul>
+                        <li><strong>Ngoại ngữ chuyên ngành chưa đồng đều:</strong> Còn gặp khó khăn khi đọc hiểu tài liệu kỹ thuật, tiêu chuẩn quốc tế và giao tiếp trong các tập đoàn đa quốc gia.</li>
+                        <li><strong>Kỹ năng mô phỏng nâng cao và AI còn mới:</strong> Chưa khai thác sâu các công cụ phân tích ứng suất CAE và trợ lý AI trong tối ưu thiết kế.</li>
+                        <li><strong>Kinh nghiệm quản lý dự án sản xuất:</strong> Còn bỡ ngỡ với quy trình kiểm soát chất lượng và cải tiến dây chuyền thực tế.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box opportunity">
+                    <h3><span style="color:#0284c7;">3.</span> Cơ Hội (Từ thị trường lao động)</h3>
+                    <ul>
+                        <li><strong>Thủ phủ công nghiệp ngay tại Hưng Yên:</strong> Hàng trăm doanh nghiệp cơ khí chính xác, chế tạo khuôn mẫu, phụ tùng ô tô – xe máy đang mở rộng tuyển dụng kỹ sư.</li>
+                        <li><strong>Hệ sinh thái công cụ số miễn phí:</strong> Sinh viên dễ dàng tiếp cận bản quyền giáo dục của SolidWorks, NX, Mastercam và các công cụ AI hỗ trợ học tập.</li>
+                        <li><strong>Liên kết đào tạo – doanh nghiệp:</strong> Nhiều chương trình thực tập hưởng lương và tuyển dụng trực tiếp tại nhà máy ngay từ năm cuối.</li>
+                    </ul>
+                </div>
+
+                <div class="swot-box threat">
+                    <h3><span style="color:#d97706;">4.</span> Thách Thức (Từ biến động công nghệ)</h3>
+                    <ul>
+                        <li><strong>Công nghệ gia công thay đổi liên tục:</strong> Máy CNC đa trục, robot cộng tác và phần mềm CAM cập nhật phiên bản mới liên tục.</li>
+                        <li><strong>Áp lực cạnh tranh nhân lực chất lượng cao:</strong> Doanh nghiệp ưu tiên ứng viên biết kết hợp cả thiết kế cơ khí, lập trình tự động hóa và ngoại ngữ.</li>
+                        <li><strong>Đào thải kỹ năng cũ:</strong> Những vị trí chỉ biết vẽ 2D đơn giản hoặc đứng máy lặp lại có nguy cơ bị tự động hóa thay thế.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- 4 Pillars of Competency -->
+            <div class="skills-matrix">
+                <h3>4 Trụ Cột Năng Lực Cốt Lõi Người Lao Động Cần Có</h3>
+                <div class="skill-bars">
+                    <div class="skill-item">
+                        <h4>01. Thiết Kế & Lập Trình CAD/CAM/CAE</h4>
+                        <p>Thành thạo AutoCAD, SolidWorks, Creo, NX, Mastercam để thiết kế chi tiết máy, khuôn mẫu, đồ gá và xuất chương trình gia công CNC chính xác.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>02. Công Nghệ Gia Công & Tự Động Hóa</h4>
+                        <p>Làm chủ quy trình công nghệ chế tạo, đo lường dung sai, vận hành hệ thống CNC tích hợp robot cấp phôi và ứng dụng AI tối ưu sản xuất.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>03. Ngoại Ngữ Kỹ Thuật & Tiêu Chuẩn</h4>
+                        <p>Trang bị ngoại ngữ chuyên ngành để đọc hiểu bản vẽ kỹ thuật, quy trình thao tác chuẩn và các bộ tiêu chuẩn đo lường, chất lượng quốc tế.</p>
+                    </div>
+                    <div class="skill-item">
+                        <h4>04. Quản Trị Tinh Gọn & Học Tập Suốt Đời</h4>
+                        <p>Tư duy cải tiến liên tục, kỹ năng làm việc nhóm đa ngành (Cơ khí – Điện tử – Công nghệ thông tin) và năng lực tự cập nhật công nghệ mới.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 3: Interactive Lifelong Learning Plan -->
+    <section id="ke-hoach" class="bg-white">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Yêu cầu 3 • Kế hoạch học tập suốt đời của sinh viên</span>
+                <h2>Lộ Trình Học Tập Suốt Đời Của Sinh Viên Công Nghệ Chế Tạo Máy</h2>
+                <p>Nhấn vào từng giai đoạn bên dưới để mở rộng chi tiết và đánh dấu các mục tiêu đã hoàn thành để theo dõi mức độ sẵn sàng nghề nghiệp của bản thân.</p>
+            </div>
+
+            <!-- Interactive Progress Bar -->
+            <div class="progress-wrapper">
+                <div class="progress-header">
+                    <span>Tiến độ hoàn thành mục tiêu học tập suốt đời</span>
+                    <span id="progress-text">0% (0/12 mục tiêu)</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="progress-fill"></div>
+                </div>
+            </div>
+
+            <!-- Accordion Stages -->
+            <div class="accordion">
+                <!-- Stage 1 -->
+                <div class="accordion-item open">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <div><span class="stage-badge">Giai đoạn 1</span>Năm 1 – Năm 2: Nền Tảng Cơ Khí Cốt Lõi & Tư Duy Tự Học</div>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p style="margin-top:1rem; color:#475569;"><strong>Mục tiêu trọng tâm:</strong> Nắm vững các môn cơ sở ngành chế tạo máy, rèn kỹ năng đọc/vẽ bản vẽ kỹ thuật và khởi động lộ trình ngoại ngữ.</p>
+                        <ul class="checklist">
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Nắm chắc các học phần nền tảng: Hình họa – Vẽ kỹ thuật, Cơ lý thuyết, Sức bền vật liệu, Nguyên lý máy và Vật liệu cơ khí.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Sử dụng thành thạo AutoCAD 2D và bắt đầu dựng mô hình 3D chi tiết máy trên SolidWorks hoặc Inventor.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Duy trì học ngoại ngữ chuyên ngành 45 phút mỗi ngày và sử dụng AI làm công cụ tra cứu thuật ngữ cơ khí.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stage 2 -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <div><span class="stage-badge">Giai đoạn 2</span>Năm 3: Chuyên Sâu Công Nghệ Chế Tạo, CNC & Nghiên Cứu Khoa Học</div>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p style="margin-top:1rem; color:#475569;"><strong>Mục tiêu trọng tâm:</strong> Làm chủ quy trình công nghệ gia công, lập trình CAM và tham gia các dự án sáng tạo kỹ thuật tại HYUTE.</p>
+                        <ul class="checklist">
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Thành thạo lập trình gia công phay/tiện CNC trên Mastercam hoặc NX, hiểu rõ phương pháp chọn dao và chế độ cắt tối ưu.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Hoàn thành tốt Đồ án môn học Công nghệ Chế tạo máy, biết thiết kế quy trình gia công và đồ gá chuyên dùng.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Tham gia nghiên cứu khoa học sinh viên HYUTE hoặc các cuộc thi Robocon, Thiết kế mô hình kỹ thuật để rèn kỹ năng làm việc nhóm.</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stage 3 -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <div><span class="stage-badge">Giai đoạn 3</span>Năm 4: Thực Tập Nhà Máy & Hoàn Thiện Đồ Án Tốt Nghiệp</div>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p style="margin-top:1rem; color:#475569;"><strong>Mục tiêu trọng tâm:</strong> Cọ xát thực tế tại các doanh nghiệp cơ khí chính xác, xây dựng hồ sơ năng lực cá nhân và bảo vệ đồ án tốt nghiệp.</p>
+                        <ul class="checklist">
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Thực tập kỹ thuật tại các nhà máy cơ khí, khuôn mẫu ở KCN Phố Nối A, Thăng Long II, Yên Mỹ để nắm bắt quy trình sản xuất thực tế.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Đạt chuẩn ngoại ngữ đầu ra và đóng gói bộ hồ sơ tổng hợp các bản vẽ thiết kế, chương trình CNC đã thực hiện.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Bảo vệ Đồ án tốt nghiệp gắn với ứng dụng công nghệ mới (tự động hóa khâu gia công, cải tiến đồ gá hoặc tối ưu quy trình công nghệ).</span></li>
+                        </ul>
+                    </div>
+                </div>
+
+                <!-- Stage 4 -->
+                <div class="accordion-item">
+                    <button class="accordion-header" onclick="toggleAccordion(this)">
+                        <div><span class="stage-badge">Giai đoạn 4</span>Sau Tốt Nghiệp (1 – 5 Năm Đầu): Chuyên Gia Hóa & Học Tập Suốt Đời</div>
+                        <span class="accordion-icon">▼</span>
+                    </button>
+                    <div class="accordion-body">
+                        <p style="margin-top:1rem; color:#475569;"><strong>Mục tiêu trọng tâm:</strong> Nâng tầm từ kỹ sư vận hành/thiết kế thành Kỹ sư công nghệ trưởng hoặc Quản lý sản xuất.</p>
+                        <ul class="checklist">
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Chinh phục các chứng chỉ kỹ thuật quốc tế về thiết kế 3D chuyên sâu, quản lý chất lượng và sản xuất tinh gọn.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Cập nhật liên tục công nghệ gia công 5 trục, in 3D kim loại và ứng dụng AI trong kiểm soát chất lượng sản phẩm.</span></li>
+                            <li><input type="checkbox" onchange="updateProgress(this)"><span>Phát triển kỹ năng quản lý dự án, tối ưu chi phí gia công và hướng dẫn đào tạo cho các khóa sinh viên HYUTE thực tập.</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Section 4: Team Members -->
+    <section id="thanh-vien">
+        <div class="container">
+            <div class="section-header">
+                <span class="section-tag">Đội ngũ thực hiện</span>
+                <h2>Danh Sách Thành Viên Nhóm 4 – Dự Án DA15</h2>
+                <p>Sinh viên Ngành Công nghệ Chế tạo máy – Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE). Nhập từ khóa để tìm kiếm nhanh thành viên hoặc nhiệm vụ.</p>
+            </div>
+
+            <div class="search-box">
+                <input type="text" id="memberSearch" onkeyup="filterMembers()" placeholder="Tìm kiếm tên thành viên, MSSV hoặc nhiệm vụ...">
+            </div>
+
+            <div class="team-grid" id="teamGrid">
+                <!-- Member 1 -->
+                <div class="member-card leader">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Trần Văn Điệp">
+                        <div class="member-info">
+                            <h3>TRẦN VĂN ĐIỆP</h3>
+                            <span class="member-id">MSSV: 10426035</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Nhóm trưởng • Điều phối chung</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Điều phối chung hoạt động nhóm, lập kế hoạch tiến độ thực hiện, tổng hợp nội dung báo cáo hoàn chỉnh và nộp bài đúng hạn.</p>
+                </div>
+
+                <!-- Member 2 -->
+                <div class="member-card">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Lê Tuấn Anh">
+                        <div class="member-info">
+                            <h3>LÊ TUẤN ANH</h3>
+                            <span class="member-id">MSSV: 10426005</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Thành viên • Thiết kế Web & Thuyết trình</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Thiết kế giao diện, lập trình và xuất bản trang web minh họa sản phẩm dự án DA15; trực tiếp đảm nhận vai trò thuyết trình trước lớp.</p>
+                </div>
+
+                <!-- Member 3 -->
+                <div class="member-card">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Phạm Minh Chính">
+                        <div class="member-info">
+                            <h3>PHẠM MINH CHÍNH</h3>
+                            <span class="member-id">MSSV: 10426023</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Thành viên • Phân tích Xu hướng & AI</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Nghiên cứu và phân tích sự thay đổi của ngành Công nghệ Chế tạo máy dưới tác động của công nghệ mới, AI và nhu cầu thị trường lao động.</p>
+                </div>
+
+                <!-- Member 4 -->
+                <div class="member-card">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Nguyễn Đăng Quang">
+                        <div class="member-info">
+                            <h3>NGUYỄN ĐĂNG QUANG</h3>
+                            <span class="member-id">MSSV: 10426128</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Thành viên • Phân tích Cơ hội & Năng lực</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Phân tích điểm mạnh, điểm yếu, cơ hội, thách thức của sinh viên ngành Công nghệ Chế tạo máy và xác định bộ năng lực người lao động cần có.</p>
+                </div>
+
+                <!-- Member 5 -->
+                <div class="member-card">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Đỗ Gia Huy">
+                        <div class="member-info">
+                            <h3>ĐỖ GIA HUY</h3>
+                            <span class="member-id">MSSV: 10426083</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Thành viên • Kế hoạch Học tập suốt đời</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Xây dựng lộ trình và kế hoạch học tập suốt đời chi tiết cho sinh viên ngành Công nghệ Chế tạo máy từ giảng đường đại học đến sau khi tốt nghiệp.</p>
+                </div>
+
+                <!-- Member 6 -->
+                <div class="member-card">
+                    <div class="member-top">
+                        <img class="avatar-img" src="data:image/jpeg;base64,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" alt="Mai Trần Anh Dũng">
+                        <div class="member-info">
+                            <h3>MAI TRẦN ANH DŨNG</h3>
+                            <span class="member-id">MSSV: 10426044</span>
+                        </div>
+                    </div>
+                    <span class="role-badge">Thành viên • Tư liệu, Trình chiếu & In ấn</span>
+                    <p class="member-task"><strong>Nhiệm vụ:</strong> Tìm kiếm hình ảnh, số liệu minh họa thực tế, hỗ trợ thiết kế bài trình chiếu trực quan và phụ trách in ấn bản cứng báo cáo.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div>
+                <h4>Trường Đại học Công nghệ Kỹ thuật Hưng Yên</h4>
+                <p style="font-size: 0.92rem; line-height: 1.6;">Ký hiệu viết tắt: HYUTE<br>
+                Các cơ sở đào tạo: Xã Việt Tiến (Hưng Yên), Phường Mỹ Hào (Hưng Yên), Phường Lê Thanh Nghị (TP. Hải Phòng).<br>
+                Chuyên ngành: Công nghệ Chế tạo máy.</p>
+            </div>
+            <div>
+                <h4>Thông Tin Dự Án DA15</h4>
+                <p style="font-size: 0.92rem; line-height: 1.6;">Tên đề tài: Xây dựng kế hoạch thích ứng với thay đổi công nghệ và thị trường lao động.<br>
+                Đơn vị thực hiện: Nhóm 4 – Ngành Công nghệ Chế tạo máy.<br>
+                Học phần: Tư duy và Kỹ năng hợp tác chuyên nghiệp.</p>
+            </div>
+            <div>
+                <h4>Liên Kết Nhanh</h4>
+                <ul style="list-style: none; font-size: 0.92rem; line-height: 1.9;">
+                    <li><a href="#tong-quan" style="color: #cbd5e1; text-decoration: none;">• Tổng quan dự án</a></li>
+                    <li><a href="#xu-huong" style="color: #cbd5e1; text-decoration: none;">• 1. Phân tích sự thay đổi của ngành</a></li>
+                    <li><a href="#swot-nang-luc" style="color: #cbd5e1; text-decoration: none;">• 2. Cơ hội, thách thức & Năng lực</a></li>
+                    <li><a href="#ke-hoach" style="color: #cbd5e1; text-decoration: none;">• 3. Kế hoạch học tập suốt đời</a></li>
+                    <li><a href="#thanh-vien" style="color: #cbd5e1; text-decoration: none;">• 4. Phân công thành viên Nhóm 4</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            © 2026 Nhóm 4 – Ngành Công nghệ Chế tạo máy, Trường Đại học Công nghệ Kỹ thuật Hưng Yên (HYUTE). Thiết kế phục vụ báo cáo dự án DA15.
+        </div>
+    </footer>
+
+    <script>
+        function toggleAccordion(button) {
+            const item = button.parentElement;
+            item.classList.toggle('open');
+        }
+
+        function updateProgress(checkbox) {
+            const li = checkbox.parentElement;
+            if (checkbox.checked) {
+                li.classList.add('checked');
+            } else {
+                li.classList.remove('checked');
+            }
+
+            const allCheckboxes = document.querySelectorAll('.checklist input[type="checkbox"]');
+            const checkedCount = document.querySelectorAll('.checklist input[type="checkbox"]:checked').length;
+            const totalCount = allCheckboxes.length;
+            const percentage = Math.round((checkedCount / totalCount) * 100);
+
+            document.getElementById('progress-fill').style.width = percentage + '%';
+            document.getElementById('progress-text').textContent = `${percentage}% (${checkedCount}/${totalCount} mục tiêu)`;
+        }
+
+        function filterMembers() {
+            const query = document.getElementById('memberSearch').value.toLowerCase();
+            const cards = document.querySelectorAll('.member-card');
+
+            cards.forEach(card => {
+                const text = card.textContent.toLowerCase();
+                card.style.display = text.includes(query) ? 'block' : 'none';
+            });
+        }
+    </script>
+</body>
+</html>
